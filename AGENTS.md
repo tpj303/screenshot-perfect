@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App conventions
-- Keep reusable React components in PascalCase-named files and content pages in TanStack file routes, because the router requires its own filename convention.
-- Keep the single auth-state subscriber in the root-mounted AuthProvider and protect signed-in pages under the client-only authenticated layout, because browser sessions cannot be validated by public SSR.
+- This is a plain Vite + React SPA (no SSR) deployed as static files to Vercel. Keep reusable React components in PascalCase-named files, pages in `src/pages/`, and register every route in `src/App.tsx` (React Router). `vercel.json` rewrites all paths to `index.html` so deep links resolve client-side.
+- Keep the single auth-state subscriber in the root-mounted AuthProvider and protect signed-in pages under the `RequireAuth` layout route in `src/App.tsx`.
 - Use only managed Auth users until application data is requested, because this milestone needs no custom tables.
 - Use semantic tokens from src/styles.css for all feature styling, because pages should share one cohesive design system.

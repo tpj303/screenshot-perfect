@@ -1,14 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AudioLines, Clock3 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { pageMeta } from "@/lib/pageMeta";
-export const Route = createFileRoute("/_authenticated/app")({
-  head: () =>
-    pageMeta("Dashboard — Video Speed Reader", "Your personal Video Speed Reader workspace."),
-  component: Dashboard,
-});
-function Dashboard() {
-  const { user } = Route.useRouteContext();
+import { usePageMeta } from "@/lib/pageMeta";
+import { useAuthenticatedUser } from "@/components/auth/RequireAuth";
+export default function Dashboard() {
+  usePageMeta("Dashboard — Video Speed Reader", "Your personal Video Speed Reader workspace.");
+  const user = useAuthenticatedUser();
   return (
     <>
       <SiteHeader dashboard />

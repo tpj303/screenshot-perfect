@@ -22,3 +22,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploying to Vercel
+
+This app is a static single-page app built with Vite + React Router.
+
+- Build command: `npm run build` (outputs to `dist/`)
+- `vercel.json` rewrites every path to `index.html`, so deep links such as `/app` load client-side.
+- Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the Vercel project's environment variables (they are also read from `.env` at build time).

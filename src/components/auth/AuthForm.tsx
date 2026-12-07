@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router";
 import { ArrowRight, AudioLines, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" | "forgot" | "res
   }, [mode]);
   useEffect(() => {
     if (!loading && user && (mode === "signin" || mode === "signup"))
-      void navigate({ to: "/app", replace: true });
+      void navigate("/app", { replace: true });
   }, [user, loading, mode, navigate]);
   const titles = {
     signin: "Welcome back.",
@@ -62,7 +62,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" | "forgot" | "res
               })
             : await supabase.auth.signInWithPassword({ email, password });
         if (result.error) throw result.error;
-        if (result.data.session) await navigate({ to: "/app", replace: true });
+        if (result.data.session) await navigate("/app", { replace: true });
         else setMessage("Check your email to confirm your account before signing in.");
       }
     } catch (err) {

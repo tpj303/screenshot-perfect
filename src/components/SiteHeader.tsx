@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router";
 import { AudioLines, ArrowUpRight, LogOut } from "lucide-react";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -16,7 +16,7 @@ export function SiteHeader({ dashboard = false }: { dashboard?: boolean }) {
     setError("");
     try {
       await clearAndSignOut(queryClient);
-      await navigate({ to: "/auth", replace: true });
+      await navigate("/auth", { replace: true });
     } catch {
       setError("Could not sign out. Please try again.");
       setBusy(false);

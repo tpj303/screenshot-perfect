@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 import {
   ArrowRight,
   AudioLines,
@@ -14,17 +14,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/SiteHeader";
 import { useAuthState } from "@/components/auth/AuthProvider";
-import { pageMeta } from "@/lib/pageMeta";
+import { usePageMeta } from "@/lib/pageMeta";
 import signal from "@/assets/signal.asset.json";
-export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageMeta(
-      "Video Speed Reader — Turn video into words",
-      "上傳影片，三分鐘內拿到逐字稿。Upload your video, get a clean transcript in three minutes.",
-    ),
-  }),
-  component: Index,
-});
 const features = [
   {
     icon: FileText,
@@ -51,7 +42,11 @@ const features = [
     detailIcon: CheckCheck,
   },
 ];
-function Index() {
+export default function Index() {
+  usePageMeta(
+    "Video Speed Reader — Turn video into words",
+    "上傳影片，三分鐘內拿到逐字稿。Upload your video, get a clean transcript in three minutes.",
+  );
   const { user } = useAuthState();
   return (
     <>
