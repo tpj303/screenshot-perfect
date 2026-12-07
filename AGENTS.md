@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App conventions
+- Keep reusable React components in PascalCase-named files and content pages in TanStack file routes, because the router requires its own filename convention.
+- Keep the single auth-state subscriber in the root-mounted AuthProvider and protect signed-in pages under the client-only authenticated layout, because browser sessions cannot be validated by public SSR.
+- Use only managed Auth users until application data is requested, because this milestone needs no custom tables.
+- Use semantic tokens from src/styles.css for all feature styling, because pages should share one cohesive design system.
