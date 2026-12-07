@@ -32,5 +32,6 @@ use the editor.
 ## App conventions
 - This is a plain Vite + React SPA (no SSR) deployed as static files to Vercel. Keep reusable React components in PascalCase-named files, pages in `src/pages/`, and register every route in `src/App.tsx` (React Router). `vercel.json` rewrites all paths to `index.html` so deep links resolve client-side.
 - Keep the single auth-state subscriber in the root-mounted AuthProvider and protect signed-in pages under the `RequireAuth` layout route in `src/App.tsx`.
-- Use only managed Auth users until application data is requested, because this milestone needs no custom tables.
+- The backend is the project's own Supabase project (ref `jwtmsazjxuykfphwxsix`), not Lovable Cloud. The browser client in `src/integrations/supabase/client.ts` is created once and reads only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from `import.meta.env`.
+- Use only Supabase Auth users until application data is requested, because this milestone needs no custom tables.
 - Use semantic tokens from src/styles.css for all feature styling, because pages should share one cohesive design system.
